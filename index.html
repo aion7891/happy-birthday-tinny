@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦉 Owl Post Delivery: Happy Birthday Tinny!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Wizarding World Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-midnight: #0b0e1d;
+      --bg-indigo: #1a122b;
+      --gold-light: #f5d27a;
+      --gold-rich: #d4af37;
+      --crimson: #8b1e24;
+      --crimson-bright: #b3262e;
+      --parchment-light: #f6e7c6;
+      --parchment-dark: #e6cca0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: radial-gradient(ellipse at top, #1f1738 0%, #111126 52%, #070914 100%);
+      color: #f8eed9;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .font-decorative {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .font-parchment {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Gold Shimmer Text */
+    .gold-shimmer {
+      background: linear-gradient(110deg, #fff3c4 0%, #f5d27a 35%, #d4af37 55%, #fff3c4 80%, #f5d27a 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerFlow 5s linear infinite;
+    }
+
+    @keyframes shimmerFlow {
+      to { background-position: 220% center; }
+    }
+
+    /* Glass Magical Panel */
+    .wizarding-panel {
+      background: rgba(16, 15, 34, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245, 210, 122, 0.18);
+    }
+
+    /* ==========================================
+       FLOATING GREAT HALL CANDLES (BACKGROUND)
+       ========================================== */
+    .floating-candles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hall-candle {
+      position: absolute;
+      width: 9px;
+      height: 34px;
+      background: linear-gradient(180deg, #fffdf5 0%, #ebd9b4 100%);
+      border-radius: 3px 3px 2px 2px;
+      opacity: 0.45;
+      box-shadow: 0 0 12px rgba(245, 210, 122, 0.35);
+      animation: bobCandle var(--dur, 6s) ease-in-out infinite alternate;
+    }
+
+    .hall-candle::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 12px;
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: radial-gradient(ellipse at bottom, #fff 10%, #f5d27a 55%, #ff8c42 100%);
+      box-shadow: 0 0 12px #f5d27a, 0 0 22px rgba(255, 166, 66, 0.7);
+      animation: hallFlicker 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes bobCandle {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-18px); }
+    }
+
+    @keyframes hallFlicker {
+      0% { transform: translateX(-50%) scale(0.95); opacity: 0.85; }
+      100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    }
+
+    /* ==========================================
+       FLOATING GOLDEN SNITCH
+       ========================================== */
+    .golden-snitch {
+      position: fixed;
+      top: 18%;
+      left: -80px;
+      z-index: 35;
+      width: 58px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .snitch-body {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff8d6 0%, #f5d27a 45%, #b8860b 100%);
+      box-shadow: 0 0 14px rgba(245, 210, 122, 0.9), 0 0 26px rgba(212, 175, 55, 0.6);
+      z-index: 2;
+    }
+
+    .snitch-wing {
+      position: absolute;
+      top: 6px;
+      width: 24px;
+      height: 10px;
+      background: linear-gradient(90deg, rgba(255, 248, 220, 0.95), rgba(245, 210, 122, 0.45));
+      border-radius: 50% 50% 20% 50%;
+      z-index: 1;
+    }
+
+    .snitch-wing.left {
+      right: 26px;
+      transform-origin: right center;
+      animation: flapLeft 0.14s ease-in-out infinite alternate;
+    }
+
+    .snitch-wing.right {
+      left: 26px;
+      border-radius: 50% 50% 50% 20%;
+      transform-origin: left center;
+      animation: flapRight 0.14s ease-in-out infinite alternate;
+    }
+
+    @keyframes flapLeft {
+      0% { transform: rotate(-28deg); }
+      100% { transform: rotate(22deg); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotate(28deg); }
+      100% { transform: rotate(-22deg); }
+    }
+
+    /* ==========================================
+       STAGE 1: SEALED OWL POST PARCEL
+       ========================================== */
+    .parcel-stage {
+      position: relative;
+      width: 256px;
+      height: 196px;
+      margin: 0 auto;
+      cursor: pointer;
+      user-select: none;
+      animation: parcelFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes parcelFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .parcel-aura {
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 210, 122, 0.28) 0%, rgba(139, 30, 36, 0.14) 50%, transparent 72%);
+      animation: auraPulse 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .parcel-envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #f3e2be 0%, #dfc493 65%, #c9a772 100%);
+      border: 2px solid #b58d4c;
+      border-radius: 14px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(107, 68, 28, 0.32);
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Envelope Flap */
+    .parcel-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 104px;
+      background: linear-gradient(180deg, #ecd8af 0%, #d4b47e 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(110, 72, 28, 0.35);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    /* Golden Ribbons */
+    .ribbon-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 100%;
+      background: linear-gradient(90deg, #9f7922, #f5d27a, #fff0b8, #d4af37, #9f7922);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+      z-index: 3;
+      transition: opacity 0.4s ease;
+    }
+
+    .ribbon-h {
+      position: absolute;
+      top: 52%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 22px;
+      background: linear-gradient(180deg, #9f7922, #f5d27a, #fff0b8, #d4af37, #9f7922);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      z-index: 3;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Crimson Wax Seal stamped with T */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c9333c 0%, #8b1e24 58%, #580f14 100%);
+      border: 3px solid rgba(245, 210, 122, 0.55);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 18px rgba(179, 38, 46, 0.65), inset 0 2px 6px rgba(255, 190, 190, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .wax-seal-inner {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 210, 122, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #f5d27a;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Spell Tap Animations */
+    .spell-wobble-1 {
+      animation: wobbleOne 0.55s ease both !important;
+    }
+    .spell-wobble-2 {
+      animation: wobbleTwo 0.6s ease both !important;
+    }
+
+    @keyframes wobbleOne {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-6deg) scale(1.05); }
+      55% { transform: rotate(5deg) scale(0.98); }
+      80% { transform: rotate(-3deg) scale(1.02); }
+    }
+
+    @keyframes wobbleTwo {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      20% { transform: translateY(-8px) rotate(-8deg) scale(1.07); }
+      45% { transform: translateY(-4px) rotate(8deg) scale(1.04); }
+      70% { transform: translateY(-10px) rotate(-5deg) scale(1.08); }
+    }
+
+    .seal-cracking .wax-seal {
+      box-shadow: 0 0 32px rgba(245, 210, 122, 0.95), 0 0 18px rgba(179, 38, 46, 0.8);
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .parcel-unlocked .wax-seal {
+      transform: translate(-50%, -50%) scale(1.7);
+      opacity: 0;
+    }
+
+    .parcel-unlocked .ribbon-v,
+    .parcel-unlocked .ribbon-h {
+      opacity: 0;
+    }
+
+    .parcel-unlocked .parcel-flap {
+      transform: rotateX(165deg);
+    }
+
+    /* ==========================================
+       STAGE 2: LIVING HOGWARTS PORTRAIT & LETTER
+       ========================================== */
+    .hogwarts-frame {
+      position: relative;
+      padding: 14px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #8a641c 0%, #f5d27a 25%, #b38628 50%, #f5d27a 75%, #735012 100%);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.7), 0 0 34px rgba(212, 175, 55, 0.35);
+      animation: livingFloat 5.5s ease-in-out infinite;
+    }
+
+    @keyframes livingFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-6px) rotate(0.6deg); }
+    }
+
+    .hogwarts-frame-inner {
+      position: relative;
+      padding: 6px;
+      border-radius: 14px;
+      background: #140f24;
+      border: 2px solid rgba(245, 210, 122, 0.7);
+      overflow: hidden;
+    }
+
+    .portrait-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(245, 210, 122, 0.18) 50%, transparent 70%);
+      transform: translateX(-120%);
+      animation: portraitSweep 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes portraitSweep {
+      0%, 60% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    /* Aged Parchment Letter */
+    .parchment-scroll {
+      background: linear-gradient(160deg, #f7ead0 0%, #ecd6ad 55%, #e2c590 100%);
+      color: #2b1d12;
+      border: 2px solid #b58d4c;
+      border-radius: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 36px rgba(120, 78, 30, 0.25);
+    }
+
+    .reveal-rise {
+      animation: riseIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes riseIn {
+      0% { opacity: 0; transform: translateY(36px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================
+       STAGE 3: ENCHANTED BIRTHDAY CAKE (CAST NOX)
+       ========================================== */
+    .cake-stage {
+      position: relative;
+      width: 244px;
+      margin: 0 auto;
+      padding-top: 66px;
+    }
+
+    .cake-candles {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      z-index: 10;
+    }
+
+    .magic-candle {
+      position: relative;
+      width: 14px;
+      height: 52px;
+      border-radius: 5px 5px 2px 2px;
+      cursor: pointer;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff7e2,
+        #fff7e2 5px,
+        #d4af37 5px,
+        #d4af37 10px
+      );
+      box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .magic-candle:nth-child(even) {
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff7e2,
+        #fff7e2 5px,
+        #8b1e24 5px,
+        #8b1e24 10px
+      );
+    }
+
+    .magic-candle:hover {
+      transform: scale(1.08);
+    }
+
+    .candle-wick {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 7px;
+      background: #2b1d12;
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 24px;
+      background: radial-gradient(ellipse at bottom, #fffdf0 10%, #f5d27a 52%, #ff7a33 95%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 14px #f5d27a, 0 0 28px rgba(255, 140, 66, 0.75);
+      animation: candleFlicker 0.35s ease-in-out infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    @keyframes candleFlicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+    }
+
+    .magic-candle.extinguished .candle-flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    .silver-smoke {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(215, 226, 240, 0.72);
+      filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .magic-candle.extinguished .silver-smoke {
+      animation: smokeWisp 1.15s ease-out forwards;
+    }
+
+    @keyframes smokeWisp {
+      0% { opacity: 0.9; transform: translate(-50%, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(-30%, -44px) scale(2.5); }
+    }
+
+    .cake-top {
+      position: relative;
+      width: 196px;
+      height: 52px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #9c242b 0%, #6d1419 100%);
+      border: 1.5px solid rgba(245, 210, 122, 0.65);
+      border-radius: 14px 14px 4px 4px;
+      overflow: hidden;
+    }
+
+    .cake-gold-icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: linear-gradient(90deg, #d4af37, #f5d27a, #d4af37);
+      border-radius: 12px 12px 10px 10px;
+    }
+
+    .cake-bottom {
+      position: relative;
+      width: 232px;
+      height: 64px;
+      margin: -2px auto 0;
+      background: linear-gradient(180deg, #21193b 0%, #140f26 100%);
+      border: 1.5px solid rgba(245, 210, 122, 0.7);
+      border-radius: 10px 10px 16px 16px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .cake-platter {
+      width: 256px;
+      height: 14px;
+      margin: -2px auto 0;
+      background: linear-gradient(90deg, #8a641c, #f5d27a, #8a641c);
+      border-radius: 50%;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================
+       STAGE 4: 3D ENCHANTED RELIC CARDS
+       ========================================== */
+    .relic-card {
+      perspective: 1000px;
+      height: 210px;
+      cursor: pointer;
+    }
+
+    .relic-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.34, 1.35, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .relic-card.flipped .relic-inner {
+      transform: rotateY(180deg);
+    }
+
+    .relic-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .relic-front {
+      background: linear-gradient(145deg, rgba(35, 25, 62, 0.92) 0%, rgba(16, 15, 34, 0.96) 100%);
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(245, 210, 122, 0.12);
+    }
+
+    .relic-back {
+      background: linear-gradient(145deg, #f7ead0 0%, #e5c994 100%);
+      color: #24170c;
+      border: 2px solid #d4af37;
+      transform: rotateY(180deg);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.3);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-slate-900">
+
+  <!-- Full-screen Canvas: Starry Sky, Wand Sparks & Weasley Fireworks -->
+  <canvas id="magicCanvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- Floating Great Hall Candles Background -->
+  <div class="floating-candles-layer" aria-hidden="true">
+    <div class="hall-candle" style="top: 8%; left: 10%; --dur: 5.2s;"></div>
+    <div class="hall-candle" style="top: 14%; left: 26%; --dur: 6.4s;"></div>
+    <div class="hall-candle" style="top: 6%; right: 24%; --dur: 5.8s;"></div>
+    <div class="hall-candle" style="top: 16%; right: 9%; --dur: 4.9s;"></div>
+    <div class="hall-candle" style="top: 38%; left: 6%; --dur: 6.1s;"></div>
+    <div class="hall-candle" style="top: 42%; right: 6%; --dur: 5.5s;"></div>
+    <div class="hall-candle" style="bottom: 18%; left: 12%; --dur: 6.8s;"></div>
+    <div class="hall-candle" style="bottom: 14%; right: 13%; --dur: 5.3s;"></div>
+  </div>
+
+  <!-- Floating Tappable Golden Snitch -->
+  <div id="goldenSnitch" class="golden-snitch" role="button" tabindex="0" aria-label="Catch the Golden Snitch">
+    <div class="snitch-wing left"></div>
+    <div class="snitch-body"></div>
+    <div class="snitch-wing right"></div>
+  </div>
+
+  <!-- Floating Mute / Unmute Music Button -->
+  <button
+    id="musicToggleBtn"
+    type="button"
+    aria-label="Toggle magical birthday music"
+    class="fixed top-4 right-4 z-50 flex items-center gap-2 px-3.5 py-2 rounded-full wizarding-panel text-amber-200 hover:text-amber-100 hover:scale-105 active:scale-95 transition-all text-xs sm:text-sm font-cinzel tracking-wide shadow-lg"
+  >
+    <span id="musicIcon" class="text-base">🔇</span>
+    <span id="musicLabel">Music Off</span>
+  </button>
+
+  <!-- =========================================================
+       STAGE 1: SEALED OWL POST MYSTERY PARCEL
+       ========================================================= -->
+  <main id="stage1" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-14 text-center transition-all duration-700">
+    <!-- Owl Post Header -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full wizarding-panel text-amber-200 text-xs sm:text-sm font-cinzel tracking-wider mb-5">
+      <span>🦉</span>
+      <span>Owl Post Delivery for Tinny</span>
+    </div>
+
+    <h1 class="font-decorative text-2xl sm:text-4xl font-bold gold-shimmer leading-snug mb-2">
+      Special Birthday Parcel
+    </h1>
+    <p class="font-parchment italic text-amber-100/85 text-base sm:text-lg mb-8">
+      From Your Brother • Sealed with Hogwarts Magic
+    </p>
+
+    <!-- Enchanted Parchment Parcel & Crimson Wax Seal -->
+    <div id="parcelStage" class="parcel-stage mb-8" role="button" tabindex="0" aria-label="Tap the crimson wax seal 3 times to unlock">
+      <div class="parcel-aura"></div>
+      <div id="parcelEnvelope" class="parcel-envelope">
+        <div class="parcel-flap"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+        <div class="wax-seal">
+          <div class="wax-seal-inner">T</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spell Cast Button -->
+    <button
+      id="alohomoraBtn"
+      type="button"
+      class="px-7 py-3 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 font-cinzel font-bold text-sm sm:text-base tracking-wide shadow-lg shadow-amber-500/30 hover:brightness-105 active:scale-95 transition-all mb-4"
+    >
+      Cast Alohomora ✨
+    </button>
+
+    <!-- Progress Indicator -->
+    <p id="spellStatus" class="font-parchment text-amber-100/90 text-base sm:text-lg min-h-[28px] mb-3">
+      Tap the wax seal or cast the spell 3 times (0/3)
+    </p>
+
+    <div class="flex items-center justify-center gap-3 mb-3" aria-label="Spell progress">
+      <span id="orb1" class="w-3.5 h-3.5 rounded-full border border-amber-300/70 bg-transparent transition-all duration-300"></span>
+      <span id="orb2" class="w-3.5 h-3.5 rounded-full border border-amber-300/70 bg-transparent transition-all duration-300"></span>
+      <span id="orb3" class="w-3.5 h-3.5 rounded-full border border-amber-300/70 bg-transparent transition-all duration-300"></span>
+    </div>
+    <p class="text-xs text-amber-200/60 font-cinzel">Turn sound on for the celesta melody 🎶</p>
+  </main>
+
+  <!-- =========================================================
+       STAGE 2, 3, 4: THE MAGICAL CELEBRATION
+       ========================================================= -->
+  <div id="celebrationView" class="hidden relative z-10 max-w-xl mx-auto px-5 pt-16 pb-20 space-y-12">
+
+    <!-- STAGE 2: LIVING HOGWARTS PORTRAIT & BROTHER'S LETTER -->
+    <section class="text-center reveal-rise">
+      <div class="inline-block px-4 py-1 rounded-full bg-amber-400/15 border border-amber-300/45 text-amber-200 text-xs font-cinzel uppercase tracking-widest mb-4">
+        ✨ Alohomora Successful ✨
+      </div>
+
+      <h1 class="font-decorative text-3xl sm:text-5xl font-bold gold-shimmer leading-tight mb-2">
+        Happy Birthday, Tinny!
+      </h1>
+      <p class="font-parchment italic text-amber-200/90 text-lg sm:text-xl mb-8">
+        To the Most Magical Sister in Both Worlds
+      </p>
+
+      <!-- Ornate Living Hogwarts Portrait Frame -->
+      <div class="max-w-[290px] sm:max-w-[320px] mx-auto mb-9">
+        <div class="hogwarts-frame">
+          <div class="hogwarts-frame-inner">
+            <div class="relative aspect-[4/5] rounded-lg overflow-hidden bg-slate-900">
+              <img
+                src="1000078125_2.png"
+                alt="Tinny smiling with a yellow parasol by a waterfall"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x750/1a122b/f5d27a?text=Happy+Birthday+Tinny!';"
+              />
+              <div class="portrait-shimmer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unfurling Aged-Parchment Letter from Her Brother -->
+      <article class="parchment-scroll p-6 sm:p-8 text-left">
+        <div class="flex items-center justify-between border-b border-amber-900/20 pb-3 mb-4">
+          <span class="font-cinzel text-xs uppercase tracking-widest text-amber-900/80 font-bold">
+            Owl Post • Urgent &amp; Magical
+          </span>
+          <span class="text-lg">🦉✨</span>
+        </div>
+
+        <p class="font-parchment text-lg sm:text-xl font-semibold mb-3">
+          Dearest Tinny,
+        </p>
+        <p class="font-parchment text-base sm:text-lg leading-relaxed mb-3">
+          No Sorting Hat is ever needed to know that you are pure magic. From the brightest smile in any room to the kindest heart, having you as my sister is the greatest charm in my life.
+        </p>
+        <p class="font-parchment text-base sm:text-lg leading-relaxed mb-5">
+          On your special day, I’m sending you a whole year of endless joy, unforgettable adventures, and a full cauldron of good luck. Keep shining bright and conquering every dream!
+        </p>
+        <p class="font-cinzel text-sm sm:text-base font-bold text-amber-950 text-right">
+          With love, Your Brother — Mischief Managed ✨
+        </p>
+      </article>
+    </section>
+
+    <!-- STAGE 3: ENCHANTED BIRTHDAY CAKE (CAST NOX!) -->
+    <section class="wizarding-panel rounded-3xl p-6 sm:p-8 text-center">
+      <h2 class="font-decorative text-2xl sm:text-3xl font-bold text-amber-200 mb-2">
+        Make a Birthday Wish
+      </h2>
+      <p class="font-parchment text-amber-100/85 text-base sm:text-lg mb-6">
+        Tap each flickering candle or cast <span class="italic text-amber-300">Nox</span> below to blow them out!
+      </p>
+
+      <div class="cake-stage mb-6">
+        <div class="cake-candles" id="cakeCandles">
+          <div class="magic-candle" role="button" tabindex="0" aria-label="Candle 1">
+            <div class="candle-wick"></div>
+            <div class="candle-flame"></div>
+            <div class="silver-smoke"></div>
+          </div>
+          <div class="magic-candle" role="button" tabindex="0" aria-label="Candle 2">
+            <div class="candle-wick"></div>
+            <div class="candle-flame"></div>
+            <div class="silver-smoke"></div>
+          </div>
+          <div class="magic-candle" role="button" tabindex="0" aria-label="Candle 3">
+            <div class="candle-wick"></div>
+            <div class="candle-flame"></div>
+            <div class="silver-smoke"></div>
+          </div>
+          <div class="magic-candle" role="button" tabindex="0" aria-label="Candle 4">
+            <div class="candle-wick"></div>
+            <div class="candle-flame"></div>
+            <div class="silver-smoke"></div>
+          </div>
+          <div class="magic-candle" role="button" tabindex="0" aria-label="Candle 5">
+            <div class="candle-wick"></div>
+            <div class="candle-flame"></div>
+            <div class="silver-smoke"></div>
+          </div>
+        </div>
+
+        <div class="cake-top">
+          <div class="cake-gold-icing"></div>
+        </div>
+        <div class="cake-bottom flex items-center justify-center">
+          <span class="font-decorative text-amber-300 text-xl tracking-wider">Tinny</span>
+        </div>
+        <div class="cake-platter"></div>
+      </div>
+
+      <button
+        id="castNoxBtn"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 font-cinzel font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-amber-500/25 hover:brightness-105 active:scale-95 transition-all"
+      >
+        <span>Blow Out Candles / Cast Nox!</span>
+        <span>🪄</span>
+      </button>
+
+      <!-- Wish Granted Banner -->
+      <div
+        id="wishGrantedBanner"
+        class="hidden mt-5 p-4 rounded-2xl bg-gradient-to-r from-amber-400/20 via-red-900/30 to-amber-400/20 border border-amber-300/60"
+      >
+        <p class="font-decorative text-xl font-bold text-amber-200 mb-1">✨ Wish Granted! ✨</p>
+        <p class="font-parchment text-base text-amber-50/90">
+          May every dream in your heart come true this year, Tinny! 🎆
+        </p>
+      </div>
+    </section>
+
+    <!-- STAGE 4: THREE ENCHANTED MYSTERY RELICS (3D FLIP CARDS) -->
+    <section class="text-center">
+      <h2 class="font-decorative text-2xl sm:text-3xl font-bold text-amber-200 mb-2">
+        Three Enchanted Relics
+      </h2>
+      <p class="font-parchment text-amber-100/80 text-base sm:text-lg mb-6">
+        Tap each wizarding card to reveal a hidden birthday blessing
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Relic 1: The Golden Snitch -->
+        <div class="relic-card" role="button" tabindex="0" aria-label="The Golden Snitch card">
+          <div class="relic-inner">
+            <div class="relic-face relic-front">
+              <span class="text-4xl mb-2">⚡</span>
+              <h3 class="font-cinzel text-base font-bold text-amber-200">The Golden Snitch</h3>
+              <p class="font-parchment italic text-xs text-amber-100/70 mt-1">Tap to reveal</p>
+            </div>
+            <div class="relic-face relic-back">
+              <span class="text-2xl mb-1">⚡</span>
+              <p class="font-parchment text-sm sm:text-base font-semibold leading-snug">
+                May you catch every dream, opportunity, and joyful moment that flies your way this year!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Relic 2: Felix Felicis -->
+        <div class="relic-card" role="button" tabindex="0" aria-label="Felix Felicis card">
+          <div class="relic-inner">
+            <div class="relic-face relic-front">
+              <span class="text-4xl mb-2">🧪</span>
+              <h3 class="font-cinzel text-base font-bold text-amber-200">Felix Felicis</h3>
+              <p class="font-parchment italic text-xs text-amber-100/70 mt-1">Tap to reveal</p>
+            </div>
+            <div class="relic-face relic-back">
+              <span class="text-2xl mb-1">🧪</span>
+              <p class="font-parchment text-sm sm:text-base font-semibold leading-snug">
+                A full bottle of Liquid Luck for your new year—may every step you take turn into pure magic and adventure.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Relic 3: The Marauder's Promise -->
+        <div class="relic-card" role="button" tabindex="0" aria-label="The Marauder's Promise card">
+          <div class="relic-inner">
+            <div class="relic-face relic-front">
+              <span class="text-4xl mb-2">🗺️</span>
+              <h3 class="font-cinzel text-base font-bold text-amber-200">The Marauder's Promise</h3>
+              <p class="font-parchment italic text-xs text-amber-100/70 mt-1">Tap to reveal</p>
+            </div>
+            <div class="relic-face relic-back">
+              <span class="text-2xl mb-1">🗺️</span>
+              <p class="font-parchment text-sm sm:text-base font-semibold leading-snug">
+                No matter how far life takes us, I solemnly swear I'll always have your back. Best sister ever, always and forever.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CONTROLS -->
+    <footer class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+      <button
+        id="fireworksBtn"
+        type="button"
+        class="w-full sm:w-auto px-6 py-3 rounded-full wizarding-panel border-amber-300/60 text-amber-200 font-cinzel font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/15 active:scale-95 transition-all"
+      >
+        🎆 Launch Weasley Fireworks
+      </button>
+      <button
+        id="replayBtn"
+        type="button"
+        class="w-full sm:w-auto px-6 py-3 rounded-full wizarding-panel border-red-400/40 text-amber-100/90 font-cinzel font-semibold text-xs sm:text-sm tracking-wide hover:bg-white/10 active:scale-95 transition-all"
+      >
+        🦉 Seal &amp; Replay Mystery Box
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. WEB AUDIO API: MAGICAL CELESTA & SPELL SOUND ENGINE
+       ===================================================================== */
+    const MagicAudio = (() => {
+      let ctx = null;
+      let isPlaying = false;
+      let loopTimer = null;
+
+      function init() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume();
+        }
+      }
+
+      // Soft celesta bell tone with shimmering overtone
+      function playCelestaNote(freq, startTime, duration = 0.7, volume = 0.14) {
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const harmonic = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const hGain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        harmonic.type = 'triangle';
+        harmonic.frequency.setValueAtTime(freq * 2, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        hGain.gain.setValueAtTime(0.0001, startTime);
+        hGain.gain.exponentialRampToValueAtTime(volume * 0.25, startTime + 0.01);
+        hGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.55);
+
+        osc.connect(gain);
+        harmonic.connect(hGain);
+        hGain.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startTime);
+        harmonic.start(startTime);
+        osc.stop(startTime + duration + 0.05);
+        harmonic.stop(startTime + duration + 0.05);
+      }
+
+      // Ascending magical spell chime
+      function playSpellChime(step = 1) {
+        try {
+          init();
+          if (!ctx) return;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          const base = notes[Math.min(step - 1, notes.length - 1)];
+          const now = ctx.currentTime;
+          playCelestaNote(base, now, 0.75, 0.16);
+          playCelestaNote(base * 1.25, now + 0.07, 0.65, 0.11);
+          playCelestaNote(base * 1.5, now + 0.14, 0.7, 0.09);
+        } catch (e) {}
+      }
+
+      // Shimmering arpeggio for Wish Granted or Snitch Catch
+      function playSparkleArpeggio() {
+        try {
+          init();
+          if (!ctx) return;
+          const chord = [587.33, 739.99, 880.0, 1174.66, 1479.98];
+          const now = ctx.currentTime;
+          chord.forEach((f, idx) => {
+            playCelestaNote(f, now + idx * 0.065, 0.85, 0.13);
+          });
+        } catch (e) {}
+      }
+
+      // Gentle Celesta Happy Birthday Melody
+      const birthdayMelody = [
+        [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [523.25, 1.0], [493.88, 2.0],
+        [392.00, 0.75], [392.00, 0.25], [440.00, 1.0], [392.00, 1.0], [587.33, 1.0], [523.25, 2.0],
+        [392.00, 0.75], [392.00, 0.25], [783.99, 1.0], [659.25, 1.0], [523.25, 1.0], [493.88, 1.0], [440.00, 1.8],
+        [698.46, 0.75], [698.46, 0.25], [659.25, 1.0], [523.25, 1.0], [587.33, 1.0], [523.25, 2.2]
+      ];
+
+      function scheduleLoop() {
+        if (!isPlaying || !ctx) return;
+        const beat = 0.44;
+        let offset = 0.05;
+        const now = ctx.currentTime;
+
+        birthdayMelody.forEach(([freq, beats]) => {
+          playCelestaNote(freq, now + offset, Math.max(0.5, beats * beat * 1.2), 0.13);
+          offset += beats * beat;
+        });
+
+        loopTimer = setTimeout(() => {
+          if (isPlaying) scheduleLoop();
+        }, (offset + 1.2) * 1000);
+      }
+
+      function startMusic() {
+        try {
+          init();
+          if (isPlaying) return;
+          isPlaying = true;
+          updateUI();
+          scheduleLoop();
+        } catch (e) {}
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (loopTimer) {
+          clearTimeout(loopTimer);
+          loopTimer = null;
+        }
+        updateUI();
+      }
+
+      function toggleMusic() {
+        if (isPlaying) stopMusic();
+        else startMusic();
+      }
+
+      function updateUI() {
+        document.getElementById('musicIcon').textContent = isPlaying ? '🎵' : '🔇';
+        document.getElementById('musicLabel').textContent = isPlaying ? 'Music On' : 'Music Off';
+      }
+
+      return { playSpellChime, playSparkleArpeggio, startMusic, stopMusic, toggleMusic };
+    })();
+
+    document.getElementById('musicToggleBtn').addEventListener('click', () => {
+      MagicAudio.toggleMusic();
+    });
+
+    /* =====================================================================
+       2. FULL-SCREEN CANVAS: STARRY SKY, WAND SPARKS & WEASLEY FIREWORKS
+       ===================================================================== */
+    const MagicCanvas = (() => {
+      const canvas = document.getElementById('magicCanvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let particles = [];
+
+      const fireworkColors = ['#f5d27a', '#d4af37', '#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#c77dff', '#fff8e7'];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        initStars();
+      }
+
+      function initStars() {
+        stars = [];
+        const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 14000));
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 0.6 + Math.random() * 1.4,
+            alpha: 0.2 + Math.random() * 0.7,
+            speed: 0.008 + Math.random() * 0.018,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      function burstSparks(x, y, count = 28, goldOnly = true) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.8 + Math.random() * 5.2;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1,
+            size: 2 + Math.random() * 3,
+            color: goldOnly
+              ? (Math.random() > 0.3 ? '#f5d27a' : '#fff8e7')
+              : fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+            alpha: 1,
+            decay: 0.016 + Math.random() * 0.014,
+            gravity: 0.075
+          });
+        }
+      }
+
+      function launchFirework(x, y) {
+        const primary = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+        const count = 48;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const speed = 2.2 + Math.random() * 6;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2 + Math.random() * 2.8,
+            color: Math.random() > 0.3 ? primary : '#fff8e7',
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.01,
+            gravity: 0.055
+          });
+        }
+      }
+
+      function launchWeasleyVolley() {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            const x = canvas.width * (0.18 + Math.random() * 0.64);
+            const y = canvas.height * (0.15 + Math.random() * 0.38);
+            launchFirework(x, y);
+          }, i * 280);
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw twinkling stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+          ctx.fillStyle = `rgba(245, 210, 122, ${a.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw sparks & fireworks
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+      return { burstSparks, launchWeasleyVolley };
+    })();
+
+    /* =====================================================================
+       3. FLOATING GOLDEN SNITCH (OCCASIONAL FLY-BY)
+       ===================================================================== */
+    (() => {
+      const snitch = document.getElementById('goldenSnitch');
+      let flying = false;
+      let animId = null;
+
+      function startSnitchFlight() {
+        if (flying) return;
+        flying = true;
+        const fromLeft = Math.random() > 0.5;
+        let x = fromLeft ? -70 : window.innerWidth + 70;
+        const baseY = 90 + Math.random() * (window.innerHeight * 0.55);
+        const speed = (fromLeft ? 1 : -1) * (2.4 + Math.random() * 1.4);
+        let t = 0;
+
+        snitch.style.opacity = '1';
+
+        function step() {
+          if (!flying) return;
+          x += speed;
+          t += 0.06;
+          const y = baseY + Math.sin(t) * 28;
+          snitch.style.left = `${x}px`;
+          snitch.style.top = `${y}px`;
+
+          if ((fromLeft && x > window.innerWidth + 80) || (!fromLeft && x < -90)) {
+            flying = false;
+            snitch.style.opacity = '0';
+            scheduleNext();
+            return;
+          }
+          animId = requestAnimationFrame(step);
+        }
+        animId = requestAnimationFrame(step);
+      }
+
+      function scheduleNext() {
+        setTimeout(startSnitchFlight, 7000 + Math.random() * 6000);
+      }
+
+      function catchSnitch() {
+        if (!flying) return;
+        const rect = snitch.getBoundingClientRect();
+        MagicCanvas.burstSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 36, true);
+        MagicAudio.playSparkleArpeggio();
+        flying = false;
+        if (animId) cancelAnimationFrame(animId);
+        snitch.style.opacity = '0';
+        scheduleNext();
+      }
+
+      snitch.addEventListener('click', catchSnitch);
+      snitch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          catchSnitch();
+        }
+      });
+
+      setTimeout(startSnitchFlight, 4500);
+    })();
+
+    /* =====================================================================
+       4. STAGE 1: OWL POST 3-TAP ALOHOMORA UNLOCK
+       ===================================================================== */
+    let spellTaps = 0;
+    let unlocking = false;
+
+    const stage1 = document.getElementById('stage1');
+    const celebrationView = document.getElementById('celebrationView');
+    const parcelStage = document.getElementById('parcelStage');
+    const parcelEnvelope = document.getElementById('parcelEnvelope');
+    const alohomoraBtn = document.getElementById('alohomoraBtn');
+    const spellStatus = document.getElementById('spellStatus');
+    const orbs = [
+      document.getElementById('orb1'),
+      document.getElementById('orb2'),
+      document.getElementById('orb3')
+    ];
+
+    function castAlohomora() {
+      if (unlocking) return;
+      spellTaps++;
+
+      const rect = parcelStage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      if (orbs[spellTaps - 1]) {
+        orbs[spellTaps - 1].classList.add('bg-amber-300', 'scale-125', 'shadow-[0_0_12px_#f5d27a]');
+      }
+
+      if (spellTaps === 1) {
+        MagicAudio.playSpellChime(1);
+        MagicCanvas.burstSparks(cx, cy, 26, true);
+        parcelEnvelope.classList.remove('spell-wobble-1');
+        void parcelEnvelope.offsetWidth;
+        parcelEnvelope.classList.add('spell-wobble-1');
+        spellStatus.textContent = 'Tap 1/3 — The wax seal is glowing with magic! ✨';
+      } else if (spellTaps === 2) {
+        MagicAudio.playSpellChime(2);
+        MagicCanvas.burstSparks(cx, cy, 36, true);
+        parcelEnvelope.classList.remove('spell-wobble-1', 'spell-wobble-2');
+        void parcelEnvelope.offsetWidth;
+        parcelEnvelope.classList.add('spell-wobble-2', 'seal-cracking');
+        spellStatus.textContent = 'Tap 2/3 — One more spell to break the seal! 🪄';
+      } else if (spellTaps >= 3) {
+        unlocking = true;
+        MagicAudio.playSpellChime(3);
+        spellStatus.textContent = 'Tap 3/3 — Alohomora! Happy Birthday, Tinny! 🎆';
+        parcelEnvelope.classList.add('parcel-unlocked');
+        MagicCanvas.burstSparks(cx, cy, 55, false);
+        MagicCanvas.launchWeasleyVolley();
+
+        setTimeout(() => {
+          MagicAudio.startMusic();
+        }, 350);
+
+        setTimeout(() => {
+          stage1.style.opacity = '0';
+          stage1.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            stage1.classList.add('hidden');
+            celebrationView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 550);
+        }, 750);
+      }
+    }
+
+    parcelStage.addEventListener('click', castAlohomora);
+    alohomoraBtn.addEventListener('click', castAlohomora);
+    parcelStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        castAlohomora();
+      }
+    });
+
+    /* =====================================================================
+       5. STAGE 3: ENCHANTED BIRTHDAY CAKE (CAST NOX!)
+       ===================================================================== */
+    const magicCandles = Array.from(document.querySelectorAll('.magic-candle'));
+    const castNoxBtn = document.getElementById('castNoxBtn');
+    const wishGrantedBanner = document.getElementById('wishGrantedBanner');
+    let wishGranted = false;
+
+    function extinguishCandle(el) {
+      if (el.classList.contains('extinguished')) return;
+      el.classList.add('extinguished');
+      MagicAudio.playSpellChime(4);
+      checkAllExtinguished();
+    }
+
+    function checkAllExtinguished() {
+      if (wishGranted) return;
+      if (magicCandles.every((c) => c.classList.contains('extinguished'))) {
+        wishGranted = true;
+        castNoxBtn.classList.add('opacity-60', 'pointer-events-none');
+        castNoxBtn.innerHTML = '<span>Nox Complete!</span><span>✨</span>';
+        wishGrantedBanner.classList.remove('hidden');
+        wishGrantedBanner.classList.add('reveal-rise');
+        MagicAudio.playSparkleArpeggio();
+        MagicCanvas.launchWeasleyVolley();
+      }
+    }
+
+    magicCandles.forEach((c) => {
+      c.addEventListener('click', () => extinguishCandle(c));
+      c.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          extinguishCandle(c);
+        }
+      });
+    });
+
+    castNoxBtn.addEventListener('click', () => {
+      const lit = magicCandles.filter((c) => !c.classList.contains('extinguished'));
+      lit.forEach((c, idx) => {
+        setTimeout(() => extinguishCandle(c), idx * 140);
+      });
+    });
+
+    /* =====================================================================
+       6. STAGE 4: THREE ENCHANTED RELIC 3D FLIP CARDS
+       ===================================================================== */
+    document.querySelectorAll('.relic-card').forEach((card) => {
+      function flipCard() {
+        card.classList.toggle('flipped');
+        MagicAudio.playSpellChime(2);
+        const rect = card.getBoundingClientRect();
+        MagicCanvas.burstSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, true);
+      }
+      card.addEventListener('click', flipCard);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+    });
+
+    /* =====================================================================
+       7. FOOTER CONTROLS: WEASLEY FIREWORKS & SEAL/REPLAY
+       ===================================================================== */
+    document.getElementById('fireworksBtn').addEventListener('click', () => {
+      MagicAudio.playSparkleArpeggio();
+      MagicCanvas.launchWeasleyVolley();
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      spellTaps = 0;
+      unlocking = false;
+      parcelEnvelope.classList.remove('spell-wobble-1', 'spell-wobble-2', 'seal-cracking', 'parcel-unlocked');
+      spellStatus.textContent = 'Tap the wax seal or cast the spell 3 times (0/3)';
+      orbs.forEach((o) => o.classList.remove('bg-amber-300', 'scale-125', 'shadow-[0_0_12px_#f5d27a]'));
+
+      wishGranted = false;
+      magicCandles.forEach((c) => c.classList.remove('extinguished'));
+      castNoxBtn.classList.remove('opacity-60', 'pointer-events-none');
+      castNoxBtn.innerHTML = '<span>Blow Out Candles / Cast Nox!</span><span>🪄</span>';
+      wishGrantedBanner.classList.add('hidden');
+
+      document.querySelectorAll('.relic-card').forEach((c) => c.classList.remove('flipped'));
+
+      celebrationView.classList.add('hidden');
+      stage1.classList.remove('hidden');
+      stage1.style.opacity = '1';
+      stage1.style.transform = 'scale(1)';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
